@@ -13,21 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
   );
   document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
 
-  // Demo video play button
-  const video = document.getElementById("demo-video");
-  const playBtn = document.getElementById("demo-play-btn");
-  if (video && playBtn) {
-    playBtn.addEventListener("click", () => {
-      video.play();
-    });
-    video.addEventListener("play", () => {
-      playBtn.classList.add("opacity-0", "pointer-events-none");
-    });
-    video.addEventListener("pause", () => {
-      playBtn.classList.remove("opacity-0", "pointer-events-none");
-    });
-  }
-
   // Resolve latest release download URLs
   fetch("https://api.github.com/repos/kazakago/cc-mascot/releases/latest")
     .then((res) => res.json())
